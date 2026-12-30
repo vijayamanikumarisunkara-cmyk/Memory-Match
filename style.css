@@ -1,0 +1,125 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    color: #444;
+    font-weight: bold;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.card {
+    height: 85px;
+    background: #667eea;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    transition: transform 0.3s, background 0.3s;
+    user-select: none;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card.flipped {
+    background: #f1f2f6;
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    background: #a8e6cf;
+    cursor: default;
+}
+
+.card .emoji {
+    display: none;
+}
+
+.card.flipped .emoji,
+.card.matched .emoji {
+    display: block;
+}
+
+.card .question {
+    display: block;
+    color: white;
+    font-weight: bold;
+}
+
+.card.flipped .question,
+.card.matched .question {
+    display: none;
+}
+
+button {
+    margin-top: 22px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #764ba2;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a3480;
+}
+
+#message {
+    margin-top: 18px;
+    color: #2e8b57;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+@media (max-width: 400px) {
+    .game-container {
+        padding: 18px;
+    }
+
+    .card {
+        height: 70px;
+        font-size: 28px;
+    }
+}
